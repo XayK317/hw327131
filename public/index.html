@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A simple student directory saved in your browser.">
+    <meta name="theme-color" content="#f6f7f4">
+    <title>Classroom — Student Directory</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <script src="/js/app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1 class="page-title">Student Course Organizer</h1>
+
+      <div class="workspace">
+        <section class="form-panel" aria-labelledby="form-title">
+          <div class="panel-heading">
+            <span class="step-number">01</span>
+            <div>
+              <p class="eyebrow">ADD A RECORD</p>
+              <h2 id="form-title">Student details</h2>
+            </div>
+          </div>
+
+          <form id="student-form">
+            <div class="field">
+              <label for="student-name">Full name <span aria-hidden="true">*</span></label>
+              <input id="student-name" name="name" type="text" placeholder="e.g. Jordan Lee" autocomplete="name" maxlength="100" required>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="student-age">Age <span aria-hidden="true">*</span></label>
+                <input id="student-age" name="age" type="number" placeholder="e.g. 19" min="1" max="120" step="1" required>
+              </div>
+              <div class="field">
+                <label for="student-phone">Phone <span aria-hidden="true">*</span></label>
+                <input id="student-phone" name="phone" type="tel" placeholder="(555) 010-2020" autocomplete="tel" maxlength="30" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="student-email">Email address <span aria-hidden="true">*</span></label>
+              <input id="student-email" name="email" type="email" placeholder="jordan@example.com" autocomplete="email" maxlength="254" required>
+            </div>
+            <div class="field">
+              <label for="student-classes">Classes <span aria-hidden="true">*</span></label>
+              <textarea id="student-classes" name="classes" rows="3" placeholder="N215, N220, N423" maxlength="300" required></textarea>
+              <span class="field-hint">Separate each class code with a comma.</span>
+            </div>
+            <button class="button button--primary" type="submit">Save student <span aria-hidden="true">↗</span></button>
+          </form>
+        </section>
+
+        <section class="list-panel" aria-labelledby="list-title">
+          <div class="list-header">
+            <div class="panel-heading">
+              <span class="step-number">02</span>
+              <div>
+                <p class="eyebrow">YOUR DIRECTORY</p>
+                <h2 id="list-title">All students <span id="student-count" class="count-badge">0</span></h2>
+              </div>
+            </div>
+            <button id="show-students" class="button button--outline" type="button">Show students <span aria-hidden="true">↓</span></button>
+          </div>
+
+          <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+          <div id="student-list" class="student-list" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <footer class="privacy-note">
+        <span class="privacy-note__icon" aria-hidden="true">⌑</span>
+        <p><strong>Your directory stays yours.</strong> Student records are stored in this browser's local storage and are not uploaded to a server. Clearing browser data removes them.</p>
+      </footer>
+    </main>
+  </body>
+</html>
